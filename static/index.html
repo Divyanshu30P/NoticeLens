@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="NoticeLens turns scattered college notices into searchable, actionable information.">
+  <title>NoticeLens — Your campus, in focus</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+  <aside class="sidebar">
+    <a class="brand" href="#"><span class="brand-mark">N</span><span>notice<span class="brand-light">lens</span></span></a>
+    <div class="side-label">WORKSPACE</div>
+    <button class="nav-item active" data-view="all"><span>▦</span> All notices</button>
+    <button class="nav-item" data-view="upcoming"><span>◷</span> Upcoming deadlines</button>
+    <div class="side-label category-label">CATEGORIES</div>
+    <button class="nav-item category-nav" data-category="Exams"><i class="dot purple"></i> Exams</button>
+    <button class="nav-item category-nav" data-category="Internships"><i class="dot blue"></i> Internships</button>
+    <button class="nav-item category-nav" data-category="Scholarships"><i class="dot green"></i> Scholarships</button>
+    <button class="nav-item category-nav" data-category="Events"><i class="dot orange"></i> Events</button>
+    <button class="nav-item category-nav" data-category="Academics"><i class="dot pink"></i> Academics</button>
+    <div class="sidebar-bottom"><div class="mini-avatar">S</div><div><b>Student workspace</b><small>Stay one step ahead</small></div></div>
+  </aside>
+  <main class="main">
+    <header class="topbar"><div class="breadcrumb">Workspace <span>/</span> <b id="crumb">All notices</b></div><div class="top-right"><span class="live-dot"></span> Demo workspace <span class="avatar">S</span></div></header>
+    <section class="welcome">
+      <div><div class="eyebrow">YOUR CAMPUS, IN FOCUS</div><h1>Never miss an<br><span>important update.</span></h1><p>One clear place for every notice, opportunity and deadline.</p></div>
+      <div class="welcome-art"><div class="art-card card-back"></div><div class="art-card card-front"><div class="art-top"><span class="art-icon">✦</span><span class="art-tag">NOTICE FOUND</span></div><div class="art-line wide"></div><div class="art-line"></div><div class="art-bottom"><span>Deadline detected</span><b>15 DEC</b></div></div><div class="sparkle">✳</div></div>
+    </section>
+    <section class="stats">
+      <div class="stat-card"><div class="stat-icon lavender">▤</div><div><span>Total notices</span><strong id="total-stat">—</strong><small>In your workspace</small></div></div>
+      <div class="stat-card"><div class="stat-icon mint">◷</div><div><span>Upcoming deadlines</span><strong id="upcoming-stat">—</strong><small>Dates to keep in mind</small></div></div>
+      <div class="stat-card"><div class="stat-icon peach">✦</div><div><span>Categories</span><strong>6</strong><small>Organized automatically</small></div></div>
+    </section>
+    <section class="notice-section">
+      <div class="section-heading"><div><div class="eyebrow">YOUR NOTICEBOARD</div><h2 id="section-title">Latest notices</h2></div><button class="primary-btn" id="open-modal"><span>＋</span> Add a notice</button></div>
+      <div class="toolbar"><label class="search"><span>⌕</span><input id="search" placeholder="Search notices, keywords or opportunities…"><kbd>⌘ K</kbd></label><select id="category-filter"><option>All</option><option>Exams</option><option>Internships</option><option>Scholarships</option><option>Events</option><option>Academics</option><option>Placements</option><option>Other</option></select></div>
+      <div class="notice-list" id="notice-list"><div class="loading">Loading your noticeboard…</div></div>
+      <div class="footer-note">NoticeLens <span>•</span> A clearer campus starts here.</div>
+    </section>
+  </main>
+  <div class="modal-backdrop" id="modal">
+    <div class="modal">
+      <div class="modal-head"><div><div class="eyebrow">ADD TO YOUR NOTICEBOARD</div><h2>New notice</h2></div><button class="close-btn" id="close-modal">×</button></div>
+      <form id="notice-form">
+        <label>Notice title<input name="title" required placeholder="e.g. Summer internship applications"></label>
+        <label>Notice content<textarea name="body" id="notice-body" rows="5" placeholder="Paste the notice text here…" required></textarea></label>
+        <div class="two-fields"><label>Category<select name="category"><option>Other</option><option>Exams</option><option>Internships</option><option>Scholarships</option><option>Events</option><option>Academics</option><option>Placements</option></select></label><label>Deadline<input name="deadline" type="date"></label></div>
+        <label>Source / department<input name="source" placeholder="e.g. Training & Placement Cell"></label>
+        <label class="upload-box"><span class="upload-symbol">↥</span><span><b>Attach a notice (optional)</b><small>PDF or image · OCR requires Tesseract to be installed</small></span><input name="file" type="file" accept=".pdf,.png,.jpg,.jpeg,.webp"></label>
+        <p class="form-error" id="form-error"></p>
+        <button class="primary-btn submit-btn" type="submit">Save notice <span>→</span></button>
+      </form>
+    </div>
+  </div>
+  <script src="/static/app.js"></script>
+</body></html>
