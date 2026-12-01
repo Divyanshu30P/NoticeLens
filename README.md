@@ -98,7 +98,7 @@ Screenshots of the application can be added here to demonstrate the dashboard an
 
 NoticeLens is containerized using Docker and deployed on Render.
 
-**Live application:** [Open NoticeLens](YOUR_RENDER_URL)
+**Live application:** [Open NoticeLens](https://noticelens-e8zt.onrender.com/)
 
 ## Current Scope & Limitations
 
