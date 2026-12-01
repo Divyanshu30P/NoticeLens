@@ -1,103 +1,137 @@
 # NoticeLens
 
-**Turn scattered college notices into searchable, actionable information.**
+### Never miss an important college announcement again.
 
-NoticeLens is a student-focused notice management web app. It provides one place to collect college announcements, organize them by category, search their contents, and keep track of deadlines.
+NoticeLens is a centralized college notice management platform designed to make academic announcements easier to access, organize, and track. It brings important information from notices and documents into one searchable dashboard, helping students stay informed about examinations, registrations, events, and deadlines.
 
-## Features
+<p align="center">
+  **Live Demo:** [Visit NoticeLens](YOUR_RENDER_URL)
+  &nbsp; | &nbsp;
+  **Source Code:** [GitHub Repository](YOUR_GITHUB_URL)
+</p>
 
-- Clean, responsive student dashboard
-- Add notices manually with title, content, category, source and deadline
-- Search across notice title, body, category and source
-- Filter by category and upcoming deadlines
-- Automatic category suggestion and basic deadline extraction
-- Upload PDF/image documents and extract text (OCR for images)
-- Deadline overview and sample data on first launch
-- SQLite database; no external database account required
-- Delete notices from the dashboard
+---
 
-## Tech stack
+## The Problem
 
-- **Frontend:** HTML, CSS, vanilla JavaScript
-- **Backend:** Python, FastAPI
-- **Database:** SQLite
-- **Document processing:** pypdf, Tesseract OCR (optional at runtime)
+College announcements are often scattered across notice boards, PDF documents, images, and different communication channels.
 
-## Run locally
+As a result:
+- Students may overlook important announcements.
+- Finding a particular notice can be time-consuming.
+- Important dates and deadlines are easy to miss.
+- Information contained in uploaded documents is not always easy to search or organize.
 
-Requires Python 3.10 or newer.
+## Our Solution
 
-```bash
-# 1. Clone the repository
-git clone https://github.com/YOUR_USERNAME/NoticeLens.git
-cd NoticeLens
+NoticeLens provides a single interface to manage and explore college notices.
 
-# 2. Create and activate a virtual environment
-python -m venv .venv
+Instead of manually going through multiple documents, students can use one dashboard to add notices, extract document text, search announcements, filter by category, and identify upcoming deadlines.
 
-# Windows PowerShell
-.venv\Scripts\Activate.ps1
+## Key Features
 
-# macOS / Linux
-source .venv/bin/activate
+| Feature | Description |
+|---|---|
+| Centralized Dashboard | Access college announcements from one interface. |
+| Notice Management | Add and delete notice entries. |
+| Smart Categorization | Automatically categorize notices using keyword-based rules. |
+| Search & Filters | Find relevant notices through keyword search and category filters. |
+| Deadline Detection | Identify dates mentioned in notice content and highlight upcoming deadlines. |
+| PDF Text Extraction | Extract readable text from uploaded PDF documents. |
+| Image OCR | Extract text from supported images using OCR. |
+| Responsive Design | Access the platform across desktop and mobile devices. |
 
-# 3. Install dependencies
-pip install -r requirements.txt
+## How It Works
 
-# 4. Start the server
-uvicorn app.main:app --reload
+1. **Add a notice:** Enter notice information or upload a supported document.
+2. **Extract information:** The application extracts text from PDFs and images.
+3. **Organize:** Rule-based categorization assigns a relevant category, while date detection identifies potential deadlines.
+4. **Discover:** Search and category filters help users locate relevant announcements.
+5. **Manage:** Keep the dashboard organized by adding or deleting notices.
+
+## Technology Stack
+
+| Layer | Technologies |
+|---|---|
+| Frontend | HTML5, CSS3, JavaScript |
+| Backend | Python, FastAPI |
+| Database | SQLite |
+| PDF Processing | pypdf |
+| Image Processing & OCR | Pillow, pytesseract, Tesseract OCR |
+| Containerization | Docker |
+| Deployment | Render |
+
+## Architecture
+
+```text
+                 USER
+                   |
+                   v
+          Responsive Web Interface
+             HTML / CSS / JS
+                   |
+                   v
+             FastAPI Backend
+                   |
+          +--------+--------+
+          |        |        |
+          v        v        v
+        Notice   Document  Search &
+       Management Extraction Filtering
+          |        |
+          |     +--+---+
+          |     |      |
+          |     v      v
+          |    PDF    Image
+          |  (pypdf)  (OCR)
+          |     |      |
+          +-----+------+
+                |
+                v
+           SQLite Database
 ```
 
-Open **http://127.0.0.1:8000**.
+## Screenshots
 
-The app creates its SQLite database and inserts sample notices automatically on first launch.
+Screenshots of the application can be added here to demonstrate the dashboard and its main workflows.
 
-## Document extraction notes
+<!-- Add screenshots to a folder named screenshots and embed them below. -->
 
-- **Text-based PDFs:** extracted using `pypdf`.
-- **Scanned PDFs:** OCR is not included in this MVP. They need a separate OCR pipeline.
-- **Images:** install the Tesseract OCR application on your operating system. Then install the Python dependencies from `requirements.txt`. If Tesseract is not on PATH, configure `pytesseract.pytesseract.tesseract_cmd` in `app/main.py`.
-- You can always paste notice text manually if extraction is unavailable.
+<!-- Example:
+![NoticeLens Dashboard](screenshots/dashboard.png)
+-->
 
-## API endpoints
+## Deployment
 
-| Method | Endpoint | Purpose |
-|---|---|---|
-| GET | `/api/notices` | List/search/filter notices |
-| GET | `/api/stats` | Dashboard counts |
-| POST | `/api/notices` | Create a notice |
-| POST | `/api/extract` | Extract text from an uploaded document |
-| DELETE | `/api/notices/{id}` | Delete a notice |
-| GET | `/health` | Health check |
+NoticeLens is containerized using Docker and deployed on Render.
 
-Interactive API documentation is available at **/docs** while the server is running.
+**Live application:** [Open NoticeLens](YOUR_RENDER_URL)
 
-## Deploy
+## Current Scope & Limitations
 
-### Render (Docker)
+NoticeLens is currently an MVP. Its categorization and deadline detection use rule-based logic rather than an AI model. Search is keyword-based, and user authentication is not yet implemented.
 
-1. Push this repository to GitHub.
-2. Create a new **Web Service** on Render and connect the repository.
-3. Select **Docker** as the runtime.
-4. Deploy. The Dockerfile starts the FastAPI app on Render's assigned port.
+The current database uses SQLite. Persistent storage needs to be configured for reliable retention of user-created notices across hosting restarts and redeployments.
 
-For persistent notices and uploads on a hosted instance, attach a persistent disk and mount it at `/app/data`. Without persistent storage, local SQLite data may be lost when the host replaces the container.
+Image OCR requires the Tesseract OCR application in the runtime environment.
 
-## Current MVP limitations
+## Future Roadmap
 
-- This version uses rule-based categorization and deadline detection, not a generative AI model.
-- No user accounts or private per-student workspaces yet. Do not upload confidential student records.
-- Search is keyword-based; natural-language semantic search is a planned enhancement.
-- The app is a working prototype, not an official university notice system. Verify important dates and eligibility against the original notice.
+- AI-assisted notice understanding and categorization.
+- More reliable deadline extraction and reminders.
+- Student and administrator accounts.
+- Persistent managed database.
+- Improved OCR for scanned documents.
+- Official notice publishing and verification workflows.
 
-## Suggested next improvements
+## Author
 
-1. Add college-specific workspaces and student/admin roles.
-2. Add verified notice sources and duplicate detection.
-3. Add semantic search and multilingual summaries.
-4. Add opt-in email/calendar reminders.
-5. Add OCR for scanned PDFs and better date parsing.
+**Divyanshu Prajapati**
+
+B.Tech Information Technology Student
+
+---
 
 ## License
 
-MIT — see [LICENSE](LICENSE).
+This project is licensed under the MIT License. See [LICENSE](LICENSE) for details.
