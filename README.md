@@ -3,13 +3,6 @@
 ### Never miss an important college announcement again.
 
 NoticeLens is a centralized college notice management platform designed to make academic announcements easier to access, organize, and track. It brings important information from notices and documents into one searchable dashboard, helping students stay informed about examinations, registrations, events, and deadlines.
-
-<p align="center">
-  **Live Demo:** [Visit NoticeLens](YOUR_RENDER_URL)
-  &nbsp; | &nbsp;
-  **Source Code:** [GitHub Repository](YOUR_GITHUB_URL)
-</p>
-
 ---
 
 ## The Problem
